@@ -25,7 +25,7 @@
 		<!------- Row 1 ------->
 
 		<script type="text/javascript">
-			var time =65000;
+			var time = 65000;
 		  
 		  document.getElementById('section_1').value='<?php
 
@@ -55,6 +55,7 @@
 
 							$first_price2=(int)substr($slug1, -5);
 							$mn=1;
+							$first_price_digit = 0;
 
 							$positionConfig = [
 								10 => ['target_k' => 1, 'target_j' => 2, 'i_values' => [5,4,3,2,1]],
@@ -75,20 +76,14 @@
 							if($k == $config['target_k'] && in_array($i, $config['i_values'])) {
 								$index = array_search($i, $config['i_values']);
 								$first_price3 = (int)($first_price2 / $divisors[$index]);
-								$mn = fmod($first_price3, 10);
+								$first_price_digit = fmod($first_price3, 10);
+								$static = rand(1, 9);
+								$mn = abs(($first_price_digit + $static) % 10);
 							}
 							
 							$start = $mn;
-							$a = rand(50, 99);
-							for($od=$mn;$od<$a+$mn;$od++){
-
-								if($start==9){
-									$start=0;
-								}
-								$start++;
-							}
-							echo $start?>
-						</p>
+							echo $start;
+						?></p>
 
 						<script type="text/javascript">
 							
@@ -102,8 +97,11 @@
 							setTimeout(() => {
 								var id='odometer'+<?=$i.$j.$k?>;
 								document.getElementById(id).innerText=<?php
-
-								echo $mn;
+								if($k == $config['target_k'] && in_array($i, $config['i_values'])) {
+									echo abs((int)($mn + (10 - $static)) % 10);
+								} else {
+									echo $mn;
+								}
 
 								?>;
 							}, 30000 + time);
@@ -114,11 +112,21 @@
 	    
 							<div class="digit">
 								<div class="digit-container digit-one"><?php 
-									$nm=$mn;
+									$nm = 0;
+									if($k == $config['target_k'] && in_array($i, $config['i_values'])) {
+										$nm=abs((int)(($mn  + (10 - $static))) % 10);
+									} else {
+										$nm=$mn;
+									}
 									echo $nm." ";
-									for($od=0;$od<100;$od++){
-										echo rand(0,9)." ";
-										
+									if($k == $config['target_k'] && in_array($i, $config['i_values'])) {
+    									for($od=0 + ($first_price_digit -1) ; $od<100 + ($first_price_digit -1);$od++){
+    										echo ($od % 10)." ";
+    									}
+									} else {
+									    for($od=0; $od<100;$od++){
+    										echo ($od % 10)." ";
+    									}
 									}
 									?>
 										
