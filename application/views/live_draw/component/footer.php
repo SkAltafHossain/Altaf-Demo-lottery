@@ -83,7 +83,7 @@
       var tp= document.getElementById('shimla_price_33').value;
       var fop= document.getElementById('shimla_price_34').value;
       var fip= document.getElementById('shimla_price_35').value;
-      var start = 110000;
+      var start = 65000;
       var videoTime = 10000
       var musicTime = 3000;
       var voice = "Hindi Male";
@@ -116,14 +116,26 @@
           audio.play();
         }
 
-        setTimeout(function(){
-            new Audio("<?=base_url()?>webroot/live_draw/assets/audio/music_1.mp3").play();
-        }, 5000);
+        const musicFiles = [
+            "<?=base_url()?>webroot/live_draw/assets/audio/music_7.mp3",
+            "<?=base_url()?>webroot/live_draw/assets/audio/music_2.mp3",
+            "<?=base_url()?>webroot/live_draw/assets/audio/music_3.mp3",
+            "<?=base_url()?>webroot/live_draw/assets/audio/music_4.mp3",
+            "<?=base_url()?>webroot/live_draw/assets/audio/music_5.mp3",
+            "<?=base_url()?>webroot/live_draw/assets/audio/music_6.mp3"
+        ];
+        const randomMusic = musicFiles[Math.floor(Math.random() * musicFiles.length)];
+        const audio = new Audio(randomMusic);
 
         setTimeout(function(){
-            new Audio("<?=base_url()?>webroot/live_draw/assets/audio/music_2.mp3").play();
-        }, 43000);
-        
+           audio.play()
+        }, 0000);
+
+        setTimeout(function(){
+           audio.pause();
+           audio.currentTime = 0;
+        }, 65000);
+
         setTimeout(function(){
             new Audio("<?=base_url()?>webroot/live_draw/assets/audio/"+audioFile+"/dice_through.mp3").play();
         },start + 1000);

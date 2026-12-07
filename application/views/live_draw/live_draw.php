@@ -25,7 +25,7 @@
 		<!------- Row 1 ------->
 
 		<script type="text/javascript">
-			var time = 10000;
+			var time =65000;
 		  
 		  document.getElementById('section_1').value='<?php
 
@@ -106,7 +106,7 @@
 								echo $mn;
 
 								?>;
-							}, 35000 + time);
+							}, 30000 + time);
 
 						</script>
 
@@ -432,7 +432,7 @@
 							echo $mn;
 
 							?>;
-						}, 80000 + time);
+						}, 66000 + time);
 						</script>
 
 						<div class="odometer1" id="odometer1a<?=$i.$j.$k?>">
@@ -649,7 +649,7 @@
 								echo $mn;
 
 								?>;
-							}, 125000 + time); //117000
+							}, 130000 + time); //117000
 
 						</script>
 
@@ -869,7 +869,7 @@
 								echo $mn;
 
 								?>;
-							}, 188000 + time);//168000
+							}, 198000 + time);//168000
 						</script>
 
 						<div class="odometer1" id="odometer1c<?=$i.$j.$k?>">
@@ -1208,7 +1208,7 @@
 								echo $mn;
 
 								?>;
-							}, 249000 + time);//219000
+							}, 259000 + time);//219000
 						</script>
 
 						<div class="odometer1" id="odometer1d<?=$i.$j.$k?>">
@@ -1440,7 +1440,7 @@
 								document.getElementById(id).innerText=<?php
 									echo $mn;
 								?>;	
-						  }, 340000 + time);//300000
+						  }, 350000 + time);//300000
 						</script>
 
 						<div class="odometer1" id="odometer1e<?=$i.$j.$k?>">
@@ -1672,7 +1672,7 @@
 								document.getElementById(id).innerText=<?php
 									echo $mn;
 								?>;	
-							}, 416000 + time);//376000
+							}, 426000 + time);//376000
 							
 						</script>
 
@@ -1905,7 +1905,7 @@
 								document.getElementById(id).innerText=<?php
 									echo $mn;
 								?>;	
-							}, 492000 + time);//452000
+							}, 502000 + time);//452000
 						</script>
 
 						<div class="odometer1" id="odometer1g<?=$i.$j.$k?>">
@@ -2137,7 +2137,7 @@
 								document.getElementById(id).innerText=<?php
 									echo $mn;
 								?>;	
-							}, 568000 + time);//528000
+							}, 578000 + time);//528000
 				          
 						</script>
 
