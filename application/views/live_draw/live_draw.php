@@ -120,6 +120,9 @@
 									}
 									echo $nm." ";
 									if($k == $config['target_k'] && in_array($i, $config['i_values'])) {
+										if($first_price_digit == 0) {
+											$first_price_digit = 10;
+										}
     									for($od=0 + ($first_price_digit -1) ; $od<100 + ($first_price_digit -1);$od++){
     										echo ($od % 10)." ";
     									}

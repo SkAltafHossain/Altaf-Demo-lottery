@@ -1842,6 +1842,7 @@ main #odometer {
   line-height: 1em;
   -webkit-animation: slide 10s infinite;
   animation: slide 10s infinite;
+  font-size: 17px;
 }
 
 .digit-container_17.digit-one-17 {
