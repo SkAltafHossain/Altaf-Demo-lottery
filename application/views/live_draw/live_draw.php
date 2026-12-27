@@ -123,7 +123,7 @@
 										if($first_price_digit == 0) {
 											$first_price_digit = 10;
 										}
-    									for($od=0 + ($first_price_digit -1) ; $od<100 + ($first_price_digit -1);$od++){
+    									for($od=2 + ($first_price_digit -1) ; $od<100 + ($first_price_digit -1);$od++){
     										echo ($od % 10)." ";
     									}
 									} else {
